@@ -1,0 +1,224 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-leaf-50: #f2fbf4;
+  --color-leaf-100: #dff6e5;
+  --color-leaf-200: #bfeccc;
+  --color-leaf-600: #15803d;
+  --color-leaf-700: #166534;
+  --color-leaf-800: #14532d;
+  --color-water-50: #f0f9ff;
+  --color-water-100: #e0f2fe;
+  --color-water-600: #0284c7;
+  --color-water-700: #0369a1;
+  --color-sun-50: #fefce8;
+  --color-sun-100: #fef3c7;
+  --color-sun-400: #facc15;
+  --color-sun-500: #eab308;
+  --color-sun-700: #a16207;
+  --color-ink: #14261c;
+  --color-ink-muted: #465c50;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-padding-top: 5rem;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button, a, input, [tabindex] {
+    outline-color: #15803d;
+  }
+}
+
+/* Custom compositor-only animations (transform & opacity) */
+@keyframes leaf-sway {
+  0%, 100% { transform: rotate(-4deg) translateY(0px); }
+  50% { transform: rotate(5deg) translateY(-4px); }
+}
+
+@keyframes gentle-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes tail-wag {
+  0%, 100% { transform: rotate(-14deg); }
+  50% { transform: rotate(18deg); }
+}
+
+@keyframes puppy-hop {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  40% { transform: translateY(-9px) rotate(-3deg); }
+  70% { transform: translateY(-2px) rotate(2deg); }
+}
+
+@keyframes kitten-sip {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  45% { transform: translateY(5px) rotate(8deg); }
+  65% { transform: translateY(4px) rotate(6deg); }
+}
+
+@keyframes water-ripple {
+  0% { transform: scale(0.65); opacity: 0.85; }
+  100% { transform: scale(1.65); opacity: 0; }
+}
+
+@keyframes bird-wing {
+  0%, 100% { transform: rotate(0deg) translateY(0px); }
+  50% { transform: rotate(-18deg) translateY(-3px); }
+}
+
+@keyframes bird-drink {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(16deg); }
+}
+
+@keyframes butterfly-path {
+  0%, 100% { transform: translate(0px, 0px) rotate(-6deg); }
+  25% { transform: translate(18px, -12px) rotate(6deg); }
+  50% { transform: translate(32px, 2px) rotate(-4deg); }
+  75% { transform: translate(12px, -8px) rotate(8deg); }
+}
+
+@keyframes heart-rise {
+  0% { transform: translateY(6px) scale(0.7); opacity: 0; }
+  30% { opacity: 0.95; }
+  100% { transform: translateY(-24px) scale(1.1); opacity: 0; }
+}
+
+@keyframes confetti-fall {
+  0% { transform: translateY(-16px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(120px) rotate(260deg); opacity: 0; }
+}
+
+.anim-leaf-sway {
+  animation: leaf-sway 4.6s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.anim-gentle-float {
+  animation: gentle-float 3.8s ease-in-out infinite;
+}
+
+.anim-tail-wag {
+  animation: tail-wag 0.7s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: bottom left;
+}
+
+.anim-puppy-hop {
+  animation: puppy-hop 1.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: bottom center;
+}
+
+.anim-puppy-hop-delayed {
+  animation: puppy-hop 1.4s ease-in-out 0.45s infinite;
+  transform-box: fill-box;
+  transform-origin: bottom center;
+}
+
+.anim-kitten-sip {
+  animation: kitten-sip 2.2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center right;
+}
+
+.anim-kitten-sip-delayed {
+  animation: kitten-sip 2.2s ease-in-out 0.8s infinite;
+  transform-box: fill-box;
+  transform-origin: center left;
+}
+
+.anim-water-ripple {
+  animation: water-ripple 2.1s ease-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.anim-water-ripple-delayed {
+  animation: water-ripple 2.1s ease-out 1.05s infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.anim-bird-wing {
+  animation: bird-wing 0.9s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center left;
+}
+
+.anim-bird-drink {
+  animation: bird-drink 2.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: bottom center;
+}
+
+.anim-butterfly {
+  animation: butterfly-path 4.4s ease-in-out infinite;
+}
+
+.anim-heart-rise {
+  animation: heart-rise 2.4s ease-out infinite;
+}
+
+.anim-confetti {
+  animation: confetti-fall 2.2s ease-in infinite;
+}
+
+/* Custom range slider for environment comparison */
+.comparison-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+}
+
+.comparison-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  cursor: ew-resize;
+  background: transparent;
+}
+
+.comparison-range::-moz-range-thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  border: none;
+  cursor: ew-resize;
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .anim-leaf-sway,
+  .anim-gentle-float,
+  .anim-tail-wag,
+  .anim-puppy-hop,
+  .anim-puppy-hop-delayed,
+  .anim-kitten-sip,
+  .anim-kitten-sip-delayed,
+  .anim-water-ripple,
+  .anim-water-ripple-delayed,
+  .anim-bird-wing,
+  .anim-bird-drink,
+  .anim-butterfly,
+  .anim-heart-rise,
+  .anim-confetti {
+    animation: none !important;
+  }
+}
